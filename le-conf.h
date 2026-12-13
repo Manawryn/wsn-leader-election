@@ -23,7 +23,7 @@
  * serial-number chip). Do NOT use Contiki's "Node ID" line: with NullNet it
  * is 4608 on every mote. Cooja: the mote IDs 1, 2, 3, ... also match. */
 #ifndef LE_NODE_IDS
-#define LE_NODE_IDS             { 45524, 57609 }  /* our 2 motes; Cooja: { 1, 2, 3, 4, 5 } */
+#define LE_NODE_IDS             { 45524, 57609, 28227, 41302, 39628, 10328 }  /* our 6 motes; Cooja: { 1, 2, 3, 4, 5 } */
 #endif
 
 /* If two motes happen to show the same id, flash them one at a time
@@ -32,15 +32,17 @@
 
 /* Cluster of each node, same order as LE_NODE_IDS. Every cluster elects its
  * own leader; packets of other clusters are ignored.
- * DEFINES=LE_TWO_CLUSTERS=1 switches to two clusters {0,1,2} and {3,4}. */
+ * DEFINES=LE_TWO_CLUSTERS=1 switches to two clusters {0,1,2} and {3,4,5}
+ * (with 5 motes, as in Cooja: {0,1,2} and {3,4}). Nodes missing from the
+ * end of the table are in cluster 0. */
 #ifndef LE_TWO_CLUSTERS
 #define LE_TWO_CLUSTERS         0
 #endif
 #ifndef LE_NODE_CLUSTERS
 #if LE_TWO_CLUSTERS
-#define LE_NODE_CLUSTERS        { 0, 0, 0, 1, 1 }
+#define LE_NODE_CLUSTERS        { 0, 0, 0, 1, 1, 1 }
 #else
-#define LE_NODE_CLUSTERS        { 0, 0, 0, 0, 0 }
+#define LE_NODE_CLUSTERS        { 0, 0, 0, 0, 0, 0 }
 #endif
 #endif
 
